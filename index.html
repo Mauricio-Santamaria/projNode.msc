@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Registro de Usuarios</title>
+    <style>
+        body { font-family: Arial; display: flex; justify-content: center; padding-top: 50px; background: #f4f4f4; }
+        form { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        input { display: block; width: 250px; margin-bottom: 10px; padding: 10px; }
+        button { width: 100%; padding: 10px; background: #28a745; color: white; border: none; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+    <form id="userForm">
+        <h3>Registro de Usuario</h3>
+        <input type="text" id="nombre" placeholder="Nombre completo" required>
+        <input type="email" id="email" placeholder="Correo electrónico" required>
+        <button type="submit">Enviar Datos</button>
+        <p id="mensaje"></p>
+    </form>
+
+    <script>
+        const form = document.getElementById('userForm');
+        
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const datos = {
+                nombre: document.getElementById('nombre').value,
+                email: document.getElementById('email').value
+            };
+
+            try {
+                const response = await fetch('http://localhost:3000/registro', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(datos)
+                });
+
+                const resultado = await response.json();
+                document.getElementById('mensaje').innerText = resultado.message;
+                form.reset();
+            } catch (error) {
+                console.error('Error:', error);
+                document.getElementById('mensaje').innerText = 'Error al conectar con el servidor';
+            }
+        });
+    </script>
+</body>
+</html>
